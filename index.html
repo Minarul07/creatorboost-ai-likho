@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B10" />
+  <meta name="description" content="CreatorBoost AI — Mobile-first YouTube Growth Assistant for titles, SEO descriptions, hashtags, tags, hooks, and thumbnail ideas." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CreatorBoost AI — YouTube Growth Assistant</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF2E54'/%3E%3Cstop offset='100%25' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolygon points='26,20 48,32 26,44' fill='white'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --bg-elevated: #14141e;
+      --bg-card: #191926;
+      --bg-input: #101018;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5fa;
+      --text-muted: #a0a2b8;
+      --red: #ff2e54;
+      --purple: #8b5cf6;
+      --gradient: linear-gradient(135deg, #ff2e54 0%, #8b5cf6 100%);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      overscroll-behavior-y: contain;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Shell */
+    .app-shell {
+      max-width: 560px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      background: rgba(11, 11, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 46, 84, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .accent-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: rgba(139, 92, 246, 0.16);
+      color: #e9d5ff;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .mode-badge {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mode-badge.live {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+    }
+
+    /* Main */
+    .app-main {
+      padding: 14px 14px 0;
+      flex: 1;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Inputs */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label,
+    .field-group > label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #d6d7e6;
+      margin-bottom: 6px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Format Toggle Pills */
+    .format-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(255, 46, 84, 0.22), rgba(139, 92, 246, 0.22));
+      border-color: rgba(255, 46, 84, 0.7);
+      color: #fff;
+    }
+
+    .pill-btn.active .pill-dot {
+      background: var(--red);
+      opacity: 1;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 390px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Buttons */
+    .primary-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--gradient);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(255, 46, 84, 0.28);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .primary-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: rgba(139, 92, 246, 0.16);
+      color: #ede9fe;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .secondary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .danger-outline-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error Banner */
+    .error-banner {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .error-link {
+      background: none;
+      border: none;
+      color: #fff;
+      text-decoration: underline;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Results Section */
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 2px 12px;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .copy-all-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 46, 84, 0.5);
+      background: rgba(255, 46, 84, 0.16);
+      color: #ffe4e9;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-all-btn.copied {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+    }
+
+    /* Output Cards */
+    .output-card .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .output-card h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      min-width: 72px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .copy-btn.copied {
+      border-color: rgba(34, 197, 94, 0.65);
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .numbered-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .numbered-list li {
+      font-size: 0.92rem;
+      color: #f1f2f9;
+      padding-left: 4px;
+    }
+
+    .title-len {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .pre-text {
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      color: #e7e8f3;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hashtag-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #ddd6fe;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .mono-box {
+      margin: 0;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: #d8dae8;
+      word-break: break-word;
+    }
+
+    .thumb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .thumb-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .thumb-overlay {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 46, 84, 0.18);
+      border: 1px solid rgba(255, 46, 84, 0.45);
+      color: #ffd1da;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .thumb-scene {
+      font-size: 0.88rem;
+      color: #e6e7f2;
+    }
+
+    /* History */
+    .section-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .section-header-bar h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .muted-text {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mb-12 {
+      margin-bottom: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 20px;
+    }
+
+    .empty-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-card {
+      margin-bottom: 0;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .history-topic {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .history-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .history-btn {
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0 10px;
+    }
+
+    .history-btn.primary {
+      border-color: rgba(139, 92, 246, 0.5);
+      background: rgba(139, 92, 246, 0.16);
+      color: #ede9fe;
+    }
+
+    .history-btn.delete {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 0 12px;
+    }
+
+    /* Settings */
+    .settings-card h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #2b2c3d;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 24px;
+      width: 24px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--gradient);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    .radio-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .radio-card input {
+      margin-top: 3px;
+      accent-color: var(--purple);
+    }
+
+    .radio-card-body strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .radio-card-body span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .config-subbox {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .secret-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 66px;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .code-hint {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .code-hint summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #c4b5fd;
+    }
+
+    .code-hint pre {
+      margin: 8px 0 0;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 0.72rem;
+      color: #d4d4e8;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(15, 15, 23, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+    }
+
+    .nav-btn.active svg {
+      stroke: var(--red);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--gradient);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%) translateY(18px);
+      background: #222334;
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>CreatorBoost <span class="accent-text">AI</span></h1>
+          <p>YouTube Growth Assistant</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="installAppBtn" class="install-pill hidden" aria-label="Install CreatorBoost AI">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Install</span>
+        </button>
+        <button type="button" id="headerModeBadge" class="mode-badge" title="Change AI Mode in Settings">
+          Demo Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- ==================== GENERATE TAB ==================== -->
+      <section id="tab-generate" class="tab-view active" aria-labelledby="navGenerateBtn">
+        <form id="generateForm" class="card input-card" novalidate>
+          <!-- Video Topic -->
+          <div class="field-group">
+            <div class="label-row">
+              <label for="topicInput">Video Topic</label>
+              <button type="button" id="clearTopicBtn" class="text-btn hidden">Clear</button>
+            </div>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="topicInput"
+                name="topic"
+                placeholder="e.g., Budget 5G phone review under 15000"
+                autocomplete="off"
+                maxlength="180"
+                required
+              />
+            </div>
+            <div class="quick-chips" aria-label="Sample topics">
+              <button type="button" class="chip-btn" data-topic="Budget 5G phone review under 15000">5G Phone under 15k</button>
+              <button type="button" class="chip-btn" data-topic="Morning productivity routine for students">Student Routine</button>
+              <button type="button" class="chip-btn" data-topic="Assam street food vlog in Guwahati">Guwahati Food Vlog</button>
+            </div>
+          </div>
+
+          <!-- Video Format -->
+          <div class="field-group">
+            <label>Video Format</label>
+            <div class="format-pills" role="radiogroup" aria-label="Video Format">
+              <button type="button" class="pill-btn active" data-format="Shorts" aria-pressed="true">
+                <span class="pill-dot"></span> Shorts (&lt;60s)
+              </button>
+              <button type="button" class="pill-btn" data-format="Long Video" aria-pressed="false">
+                <span class="pill-dot"></span> Long Video
+              </button>
+            </div>
+          </div>
+
+          <!-- Language & Niche -->
+          <div class="two-col">
+            <div class="field-group">
+              <label for="languageSelect">Output Language</label>
+              <select id="languageSelect" name="language">
+                <option value="Roman Hindi (Hinglish)">Roman Hindi (Hinglish)</option>
+                <option value="Hindi">Hindi (हिन्दी)</option>
+                <option value="English">English</option>
+                <option value="Assamese">Assamese (অসমীয়া)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="nicheSelect">Niche / Tone</label>
+              <select id="nicheSelect" name="niche">
+                <option value="Tech & Reviews">Tech &amp; Reviews</option>
+                <option value="Vlogs & Lifestyle">Vlogs &amp; Lifestyle</option>
+                <option value="Education">Education</option>
+                <option value="Music & Entertainment">Music &amp; Entertainment</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="errorBanner" class="error-banner hidden" role="alert">
+            <span id="errorMessage">Something went wrong.</span>
+            <button type="button" id="errorSettingsLink" class="error-link hidden">Open Settings</button>
+          </div>
+
+          <!-- Primary CTA -->
+          <button type="submit" id="generateBtn" class="primary-btn">
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+            <span class="btn-text">Generate Growth Pack</span>
+          </button>
+        </form>
+
+        <!-- Output Section -->
+        <section id="resultsSection" class="results-section hidden" aria-live="polite">
+          <div class="results-toolbar">
+            <div class="results-meta" id="resultsMeta"></div>
+            <button type="button" id="copyAllBtn" class="copy-all-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+
+          <!-- Card 1: Titles -->
+          <article class="card output-card">
+            <div class="card-header">
+              <div>
+                <h2>1. Engaging Titles</h2>
+                <p class="card-sub" id="titlesHint">5 curiosity-driven options</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="titles">Copy</button>
+            </div>
+            <ol id="titlesList" class="numbered-list"></ol>
+          </article>
+
+          <!-- Card 2: SEO Description -->
+          <article class="card output-card">
+            <div class="card-header">
+              <div>
+                <h2>2. SEO Description</h2>
+                <p class="card-sub">Hook, summary, CTA &amp; keywords</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="description">Copy</button>
+            </div>
+            <div id="descriptionText" class="pre-text"></div>
+          </article>
+
+          <!-- Card 3: Hashtags -->
+          <article class="card output-card">
+            <div class="card-header">
+              <div>
+                <h2>3. Hashtags</h2>
+                <p class="card-sub">5–8 discoverable hashtags</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="hashtags">Copy</button>
+            </div>
+            <div id="hashtagsList" class="tag-chips"></div>
+          </article>
+
+          <!-- Card 4: Tags -->
+          <article class="card output-card">
+            <div class="card-header">
+              <div>
+                <h2>4. YouTube Studio Tags</h2>
+                <p class="card-sub">Comma-separated • <span id="tagsCharCount">0 / 500 chars</span></p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="tags">Copy</button>
+            </div>
+            <p id="tagsText" class="mono-box"></p>
+          </article>
+
+          <!-- Card 5: Opening Hooks -->
+          <article class="card output-card">
+            <div class="card-header">
+              <div>
+                <h2>5. Opening Hooks (First 3–5s)</h2>
+                <p class="card-sub">Stop the scroll immediately</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="hooks">Copy</button>
+            </div>
+            <ol id="hooksList" class="numbered-list"></ol>
+          </article>
+
+          <!-- Card 6: Thumbnail Ideas -->
+          <article class="card output-card">
+            <div class="card-header">
+              <div>
+                <h2>6. Thumbnail Ideas</h2>
+                <p class="card-sub">Visual scene + 2–4 word text overlay</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="thumbnails">Copy</button>
+            </div>
+            <div id="thumbnailsList" class="thumb-list"></div>
+          </article>
+        </section>
+      </section>
+
+      <!-- ==================== HISTORY TAB ==================== -->
+      <section id="tab-history" class="tab-view" aria-labelledby="navHistoryBtn">
+        <div class="section-header-bar">
+          <div>
+            <h2>Saved Packs</h2>
+            <p id="historyCount" class="muted-text">0 packs saved locally</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="danger-outline-btn hidden">Clear All</button>
+        </div>
+
+        <div id="historyEmpty" class="card empty-state">
+          <div class="empty-icon" aria-hidden="true">⚡</div>
+          <h3>No Growth Packs Yet</h3>
+          <p>Generate your first YouTube growth pack and it will automatically appear here for offline access.</p>
+          <button type="button" class="secondary-btn" id="goToGenerateBtn">Create First Pack</button>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- ==================== SETTINGS TAB ==================== -->
+      <section id="tab-settings" class="tab-view" aria-labelledby="navSettingsBtn">
+        <!-- Demo Mode Card -->
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div>
+              <h2>Demo Mode</h2>
+              <p class="muted-text">Works instantly with realistic sample packs without needing an API key.</p>
+            </div>
+            <label class="switch" aria-label="Toggle Demo Mode">
+              <input type="checkbox" id="demoModeToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- AI Connection Mode -->
+        <div class="card settings-card">
+          <h2>AI Connection Mode</h2>
+          <p class="muted-text mb-12">Used whenever Demo Mode is turned OFF. Nothing is hardcoded in source files.</p>
+
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="aiMode" value="gemini" />
+              <div class="radio-card-body">
+                <strong>Personal Gemini API Key</strong>
+                <span>Stored only in your browser localStorage for personal testing.</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="aiMode" value="backend" />
+              <div class="radio-card-body">
+                <strong>Backend Endpoint URL</strong>
+                <span>Server-side proxy (e.g., Supabase Edge Function) so API keys never touch the client.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Gemini Config -->
+          <div id="geminiConfigBox" class="config-subbox">
+            <div class="field-group">
+              <label for="geminiApiKeyInput">Gemini API Key</label>
+              <div class="secret-row">
+                <input
+                  type="password"
+                  id="geminiApiKeyInput"
+                  placeholder="Paste your Gemini API key (AIza...)"
+                  autocomplete="off"
+                />
+                <button type="button" id="toggleKeyVisibility" class="icon-btn" aria-label="Show or hide API key">Show</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="geminiModelSelect">Gemini Model</label>
+              <select id="geminiModelSelect">
+                <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended Flash)</option>
+                <option value="gemini-helium">gemini-helium (Latest GA)</option>
+                <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Ultra Fast)</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="saveGeminiBtn" class="secondary-btn">Save Key Locally</button>
+              <button type="button" id="clearGeminiBtn" class="danger-outline-btn">Remove Key</button>
+            </div>
+          </div>
+
+          <!-- Backend Endpoint Config -->
+          <div id="backendConfigBox" class="config-subbox hidden">
+            <div class="field-group">
+              <label for="backendUrlInput">Backend Endpoint URL</label>
+              <input
+                type="url"
+                id="backendUrlInput"
+                placeholder="https://YOUR_PROJECT.supabase.co/functions/v1/creatorboost-generate"
+                autocomplete="off"
+              />
+            </div>
+
+            <button type="button" id="saveBackendBtn" class="secondary-btn full-width">Save Endpoint URL</button>
+
+            <details class="code-hint">
+              <summary>Expected Backend Request / Response JSON</summary>
+              <pre><code>POST &lt;your-endpoint-url&gt;
+Body: { "topic", "format", "language", "niche" }
+
+Response JSON:
+{
+  "titles": ["...5 titles..."],
+  "description": "...",
+  "hashtags": ["#tag1", ...],
+  "tags": "comma, separated, tags",
+  "hooks": ["...3 hooks..."],
+  "thumbnails": [
+    { "scene": "...", "overlayText": "..." }
+  ]
+}</code></pre>
+            </details>
+          </div>
+        </div>
+
+        <!-- PWA Install Card -->
+        <div class="card settings-card" id="settingsInstallCard">
+          <h2>Install App (PWA)</h2>
+          <p id="installStatusText" class="muted-text mb-12">
+            Install CreatorBoost AI to your home screen for full-screen speed and offline history access.
+          </p>
+          <button type="button" id="settingsInstallBtn" class="secondary-btn full-width" disabled>
+            Install Prompt Not Ready Yet
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" id="navGenerateBtn" class="nav-btn active" data-tab="generate">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+        </svg>
+        <span>Generate</span>
+      </button>
+
+      <button type="button" id="navHistoryBtn" class="nav-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>History</span>
+      </button>
+
+      <button type="button" id="navSettingsBtn" class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // ==================== STORAGE KEYS & CONFIG ====================
+      const STORAGE_KEYS = {
+        HISTORY: "creatorboost_history_v1",
+        SETTINGS: "creatorboost_settings_v1",
+        GEMINI_KEY: "creatorboost_gemini_api_key"
+      };
+
+      // No API key is ever hardcoded here.
+      const DEFAULT_SETTINGS = {
+        demoMode: true,
+        aiMode: "gemini", // "gemini" | "backend"
+        geminiModel: "gemini-3.8-flash",
+        backendUrl: "" // e.g. "https://YOUR_PROJECT.supabase.co/functions/v1/creatorboost-generate"
+      };
+
+      // ==================== STATE ====================
+      let settings = loadSettings();
+      let historyItems = loadHistory();
+      let selectedFormat = "Shorts";
+      let currentPack = null;
+      let currentMeta = null;
+      let deferredInstallPrompt = null;
+      let toastTimer = null;
+
+      // ==================== DOM ELEMENTS ====================
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const els = {
+        navBtns: $$(".nav-btn"),
+        tabViews: $$(".tab-view"),
+        headerModeBadge: $("#headerModeBadge"),
+        installAppBtn: $("#installAppBtn"),
+
+        // Generate
+        generateForm: $("#generateForm"),
+        topicInput: $("#topicInput"),
+        clearTopicBtn: $("#clearTopicBtn"),
+        chipBtns: $$(".chip-btn"),
+        formatBtns: $$(".pill-btn"),
+        languageSelect: $("#languageSelect"),
+        nicheSelect: $("#nicheSelect"),
+        errorBanner: $("#errorBanner"),
+        errorMessage: $("#errorMessage"),
+        errorSettingsLink: $("#errorSettingsLink"),
+        generateBtn: $("#generateBtn"),
+        btnSpinner: $("#generateBtn .btn-spinner"),
+        btnText: $("#generateBtn .btn-text"),
+
+        // Output
+        resultsSection: $("#resultsSection"),
+        resultsMeta: $("#resultsMeta"),
+        copyAllBtn: $("#copyAllBtn"),
+        titlesHint: $("#titlesHint"),
+        titlesList: $("#titlesList"),
+        descriptionText: $("#descriptionText"),
+        hashtagsList: $("#hashtagsList"),
+        tagsText: $("#tagsText"),
+        tagsCharCount: $("#tagsCharCount"),
+        hooksList: $("#hooksList"),
+        thumbnailsList: $("#thumbnailsList"),
+
+        // History
+        historyCount: $("#historyCount"),
+        clearHistoryBtn: $("#clearHistoryBtn"),
+        historyEmpty: $("#historyEmpty"),
+        historyList: $("#historyList"),
+        goToGenerateBtn: $("#goToGenerateBtn"),
+
+        // Settings
+        demoModeToggle: $("#demoModeToggle"),
+        aiModeRadios: $$('input[name="aiMode"]'),
+        geminiConfigBox: $("#geminiConfigBox"),
+        backendConfigBox: $("#backendConfigBox"),
+        geminiApiKeyInput: $("#geminiApiKeyInput"),
+        toggleKeyVisibility: $("#toggleKeyVisibility"),
+        geminiModelSelect: $("#geminiModelSelect"),
+        saveGeminiBtn: $("#saveGeminiBtn"),
+        clearGeminiBtn: $("#clearGeminiBtn"),
+        backendUrlInput: $("#backendUrlInput"),
+        saveBackendBtn: $("#saveBackendBtn"),
+        settingsInstallBtn: $("#settingsInstallBtn"),
+        installStatusText: $("#installStatusText"),
+
+        toast: $("#toast")
+      };
+
+      // ==================== INIT ====================
+      function init() {
+        bindEvents();
+        syncSettingsUI();
+        renderHistory();
+        registerServiceWorker();
+        checkStandaloneState();
+      }
+
+      function bindEvents() {
+        els.navBtns.forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        els.headerModeBadge.addEventListener("click", () => switchTab("settings"));
+        els.goToGenerateBtn.addEventListener("click", () => switchTab("generate"));
+        els.errorSettingsLink.addEventListener("click", () => switchTab("settings"));
+
+        els.topicInput.addEventListener("input", () => {
+          els.clearTopicBtn.classList.toggle("hidden", !els.topicInput.value.trim());
+          hideError();
+        });
+
+        els.clearTopicBtn.addEventListener("click", () => {
+          els.topicInput.value = "";
+          els.clearTopicBtn.classList.add("hidden");
+          els.topicInput.focus();
+        });
+
+        els.chipBtns.forEach((chip) => {
+          chip.addEventListener("click", () => {
+            els.topicInput.value = chip.dataset.topic;
+            els.clearTopicBtn.classList.remove("hidden");
+            hideError();
+          });
+        });
+
+        els.formatBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedFormat = btn.dataset.format;
+            els.formatBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("active", active);
+              b.setAttribute("aria-pressed", String(active));
+            });
+          });
+        });
+
+        els.generateForm.addEventListener("submit", handleGenerate);
+
+        els.copyAllBtn.addEventListener("click", () => {
+          if (!currentPack) return;
+          copyWithFeedback(els.copyAllBtn, formatFullPackForCopy(currentPack, currentMeta), "Copy All");
+        });
+
+        $$(".copy-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!currentPack) return;
+            const section = btn.dataset.copy;
+            copyWithFeedback(btn, getSectionCopyText(currentPack, section), "Copy");
+          });
+        });
+
+        els.clearHistoryBtn.addEventListener("click", () => {
+          if (!historyItems.length) return;
+          historyItems = [];
+          saveHistory();
+          renderHistory();
+          showToast("History cleared");
+        });
+
+        els.demoModeToggle.addEventListener("change", () => {
+          settings.demoMode = els.demoModeToggle.checked;
+          saveSettings();
+          syncSettingsUI();
+          showToast(settings.demoMode ? "Demo Mode enabled" : "Live AI Mode enabled");
+        });
+
+        els.aiModeRadios.forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.checked) {
+              settings.aiMode = radio.value;
+              saveSettings();
+              syncSettingsUI();
+            }
+          });
+        });
+
+        els.toggleKeyVisibility.addEventListener("click", () => {
+          const isPassword = els.geminiApiKeyInput.type === "password";
+          els.geminiApiKeyInput.type = isPassword ? "text" : "password";
+          els.toggleKeyVisibility.textContent = isPassword ? "Hide" : "Show";
+        });
+
+        els.geminiModelSelect.addEventListener("change", () => {
+          settings.geminiModel = els.geminiModelSelect.value;
+          saveSettings();
+          showToast(`Model set to ${settings.geminiModel}`);
+        });
+
+        els.saveGeminiBtn.addEventListener("click", () => {
+          const key = els.geminiApiKeyInput.value.trim();
+          if (!key) {
+            showToast("Please paste a Gemini API key first");
+            return;
+          }
+          localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key);
+          settings.aiMode = "gemini";
+          settings.demoMode = false;
+          saveSettings();
+          syncSettingsUI();
+          showToast("Gemini API key saved locally");
+        });
+
+        els.clearGeminiBtn.addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
+          els.geminiApiKeyInput.value = "";
+          showToast("Gemini API key removed");
+          syncSettingsUI();
+        });
+
+        els.saveBackendBtn.addEventListener("click", () => {
+          const url = els.backendUrlInput.value.trim();
+          if (url && !/^https?:\/\//i.test(url)) {
+            showToast("Enter a valid http:// or https:// URL");
+            return;
+          }
+          settings.backendUrl = url;
+          if (url) {
+            settings.aiMode = "backend";
+            settings.demoMode = false;
+          }
+          saveSettings();
+          syncSettingsUI();
+          showToast(url ? "Backend endpoint saved" : "Backend URL cleared");
+        });
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          els.installAppBtn.classList.remove("hidden");
+          els.settingsInstallBtn.disabled = false;
+          els.settingsInstallBtn.textContent = "Install CreatorBoost AI";
+          els.installStatusText.textContent = "Ready to install on your device for instant home-screen launch.";
+        });
+
+        window.addEventListener("appinstalled", () => {
+          deferredInstallPrompt = null;
+          els.installAppBtn.classList.add("hidden");
+          els.settingsInstallBtn.disabled = true;
+          els.settingsInstallBtn.textContent = "Already Installed";
+          els.installStatusText.textContent = "CreatorBoost AI is installed on your device.";
+          showToast("App installed!");
+        });
+
+        els.installAppBtn.addEventListener("click", triggerInstallPrompt);
+        els.settingsInstallBtn.addEventListener("click", triggerInstallPrompt);
+      }
+
+      // ==================== NAVIGATION ====================
+      function switchTab(tabName) {
+        els.navBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        els.tabViews.forEach((view) => {
+          view.classList.toggle("active", view.id === `tab-${tabName}`);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ==================== GENERATION FLOW ====================
+      async function handleGenerate(e) {
+        e.preventDefault();
+        hideError();
+
+        const topic = els.topicInput.value.trim();
+        if (!topic) {
+          showError("Please enter a video topic first.");
+          els.topicInput.focus();
+          return;
+        }
+
+        const inputPayload = {
+          topic,
+          format: selectedFormat,
+          language: els.languageSelect.value,
+          niche: els.nicheSelect.value
+        };
+
+        setLoading(true);
+
+        try {
+          let pack;
+          let sourceLabel;
+
+          if (settings.demoMode) {
+            await sleep(550);
+            pack = buildDemoGrowthPack(inputPayload);
+            sourceLabel = "Demo";
+          } else if (settings.aiMode === "backend") {
+            pack = await callBackendEndpoint(inputPayload);
+            sourceLabel = "Backend AI";
+          } else {
+            pack = await callGeminiDirect(inputPayload);
+            sourceLabel = "Gemini AI";
+          }
+
+          const normalized = normalizeGrowthPack(pack, inputPayload.format);
+          currentPack = normalized;
+          currentMeta = { ...inputPayload, source: sourceLabel };
+
+          renderResults(currentPack, currentMeta);
+          addToHistory(currentPack, currentMeta);
+
+          els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (err) {
+          const showSettingsCta = /key|endpoint|settings/i.test(err.message);
+          showError(err.message || "Failed to generate growth pack.", showSettingsCta);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      function setLoading(isLoading) {
+        els.generateBtn.disabled = isLoading;
+        els.btnSpinner.classList.toggle("hidden", !isLoading);
+        els.btnText.textContent = isLoading ? "Crafting Growth Pack..." : "Generate Growth Pack";
+      }
+
+      function showError(msg, showSettingsCta = false) {
+        els.errorMessage.textContent = msg;
+        els.errorSettingsLink.classList.toggle("hidden", !showSettingsCta);
+        els.errorBanner.classList.remove("hidden");
+      }
+
+      function hideError() {
+        els.errorBanner.classList.add("hidden");
+      }
+
+      // ==================== AI INTEGRATIONS ====================
+      async function callBackendEndpoint(payload) {
+        const url = (settings.backendUrl || "").trim();
+        if (!url) {
+          throw new Error("Backend Endpoint URL is empty. Add it in Settings or enable Demo Mode.");
+        }
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          throw new Error(`Backend error (${res.status}): ${errText || res.statusText}`);
+        }
+
+        return await res.json();
+      }
+
+      async function callGeminiDirect(payload) {
+        const apiKey = (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "").trim();
+        if (!apiKey) {
+          throw new Error("No Gemini API key found. Add your key in Settings or enable Demo Mode.");
+        }
+
+        const model = settings.geminiModel || "gemini-3.8-flash";
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+        const prompt = buildGeminiPrompt(payload);
+        const body = {
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.85,
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                titles: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                description: { type: "STRING" },
+                hashtags: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                tags: { type: "STRING" },
+                hooks: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                thumbnails: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      scene: { type: "STRING" },
+                      overlayText: { type: "STRING" }
+                    },
+                    required: ["scene", "overlayText"]
+                  }
+                }
+              },
+              required: ["titles", "description", "hashtags", "tags", "hooks", "thumbnails"]
+            }
+          }
+        };
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const apiMsg = data?.error?.message || `HTTP ${res.status}`;
+          throw new Error(`Gemini API error: ${apiMsg}`);
+        }
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) {
+          throw new Error("Gemini returned an empty response. Please try again.");
+        }
+
+        return parseJsonSafe(rawText);
+      }
+
+      function buildGeminiPrompt({ topic, format, language, niche }) {
+        const isShorts = format === "Shorts";
+        return `You are an expert YouTube growth strategist.
+Generate a complete YouTube Growth Pack strictly in "${language}" for the following video:
+- Video Topic: "${topic}"
+- Video Format: "${format}"
+- Niche / Tone: "${niche}"
+
+Language rules:
+- If "Roman Hindi (Hinglish)", write natural conversational Hindi using English/Roman alphabet (e.g., "15,000 ke andar best 5G phone?").
+- If "Hindi", write natural Devanagari Hindi.
+- If "Assamese", write natural Assamese script (অসমীয়া).
+- If "English", write crisp, natural English.
+
+Output requirements (return valid JSON only):
+1. "titles": Exactly 5 engaging, curiosity-driven YouTube titles. ${isShorts ? "Keep every Shorts title punchy and under 55 characters." : "Optimize for high CTR (50-70 characters)."}
+2. "description": SEO-friendly YouTube description with a strong opening hook, short summary, clear call-to-action (like/subscribe/comment), and natural keywords.
+3. "hashtags": Array of 5 to 8 relevant hashtags starting with "#".
+4. "tags": Single comma-separated string of YouTube Studio tags, strictly under 500 characters total.
+5. "hooks": Exactly 3 attention-grabbing spoken opening hook lines for the first 3-5 seconds.
+6. "thumbnails": Exactly 3 thumbnail concepts, each with "scene" (clear visual description) and "overlayText" (short 2 to 4 words).`;
+      }
+
+      function parseJsonSafe(text) {
+        const cleaned = text
+          .trim()
+          .replace(/^```json\s*/i, "")
+          .replace(/^```\s*/i, "")
+          .replace(/```$/i, "")
+          .trim();
+        return JSON.parse(cleaned);
+      }
+
+      // ==================== NORMALIZATION & LIMITS ====================
+      function normalizeGrowthPack(raw, format) {
+        const titles = Array.isArray(raw.titles)
+          ? raw.titles.map((t) => String(t).trim()).filter(Boolean).slice(0, 5)
+          : [];
+
+        const description = String(raw.description || "").trim();
+
+        const hashtags = Array.isArray(raw.hashtags)
+          ? raw.hashtags
+              .map((h) => {
+                const clean = String(h).trim().replace(/\s+/g, "");
+                return clean.startsWith("#") ? clean : `#${clean}`;
+              })
+              .filter((h) => h.length > 1)
+              .slice(0, 8)
+          : [];
+
+        const tags = clampTagsUnder500(String(raw.tags || ""));
+
+        const hooks = Array.isArray(raw.hooks)
+          ? raw.hooks.map((h) => String(h).trim()).filter(Boolean).slice(0, 3)
+          : [];
+
+        const thumbnails = Array.isArray(raw.thumbnails)
+          ? raw.thumbnails
+              .map((item) => ({
+                scene: String(item?.scene || item?.visual || "").trim(),
+                overlayText: String(item?.overlayText || item?.text || "").trim()
+              }))
+              .filter((item) => item.scene || item.overlayText)
+              .slice(0, 3)
+          : [];
+
+        if (!titles.length || !description) {
+          throw new Error("Incomplete AI response received. Please try generating again.");
+        }
+
+        return { titles, description, hashtags, tags, hooks, thumbnails, format };
+      }
+
+      function clampTagsUnder500(rawTags) {
+        const parts = rawTags
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const kept = [];
+        for (const part of parts) {
+          const candidate = kept.length ? `${kept.join(", ")}, ${part}` : part;
+          if (candidate.length < 500) {
+            kept.push(part);
+          } else {
+            break;
+          }
+        }
+        return kept.join(", ").slice(0, 499);
+      }
+
+      // ==================== DEMO MODE GENERATOR ====================
+      function buildDemoGrowthPack({ topic, format, language, niche }) {
+        const isShorts = format === "Shorts";
+        const cleanTopic = topic.trim();
+        const shortTopic = cleanTopic.length > 34 ? cleanTopic.slice(0, 34).trim() : cleanTopic;
+        const tagBase = cleanTopic
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, "")
+          .split(/\s+/)
+          .filter((w) => w.length > 2)
+          .slice(0, 4);
+        const primaryKeyword = tagBase.join(" ") || "youtube growth";
+
+        if (language === "Hindi") {
+          return {
+            titles: isShorts
+              ? [
+                  `${shortTopic} का असली सच! 😱`,
+                  `खरीदने से पहले ये देखो: ${shortTopic}`,
+                  `${shortTopic} — पैसा वसूल या बेकार?`,
+                  `90% लोग ये गलती करते हैं! (${shortTopic})`,
+                  `1 मिनट में पूरा सच: ${shortTopic} 🔥`
+                ]
+              : [
+                  `${cleanTopic} — खरीदने से पहले ये पूरा सच जान लें!`,
+                  `क्या ${cleanTopic} सच में बेस्ट है? असली टेस्ट और रिव्यू`,
+                  `${cleanTopic} का Complete Guide (कोई नहीं बताएगा ये बातें)`,
+                  `मैंने ट्राई किया ${cleanTopic} — मेरा ईमानदार अनुभव!`,
+                  `${cleanTopic}: ये 5 बड़ी गलतियाँ बिल्कुल मत करना!`
+                ],
+            description: `क्या आप ${cleanTopic} के बारे में सही जानकारी ढूंढ रहे हैं? आज के इस ${niche} वीडियो में हमने ${cleanTopic} का पूरा सच, फायदे-नुकसान और जरूरी टिप्स आसान भाषा में शेयर किए हैं।\n\nअगर वीडियो पसंद आए तो Like करें, Channel को Subscribe करें और कमेंट में बताएं आपका क्या सवाल है!\n\nKeywords: ${cleanTopic}, ${niche}, ${primaryKeyword} hindi, best tips 2026`,
+            hashtags: ["#YouTubeIndia", "#HindiTech", "#CreatorBoost", "#TrendingHindi", isShorts ? "#Shorts" : "#FullReview", "#ViralTips"],
+            tags: `${cleanTopic}, ${primaryKeyword} hindi, ${niche}, youtube india, ${isShorts ? "youtube shorts, viral shorts" : "complete guide, honest review"}, trending 2026, creator tips`,
+            hooks: [
+              `रुकिए! अगर आप ${shortTopic} के बारे में सोच रहे हैं, तो पहले ये 5 सेकंड देख लीजिए।`,
+              `90% लोग ${shortTopic} में ये एक गलती करके अपना नुकसान कर बैठते हैं!`,
+              `सब लोग तारीफ कर रहे हैं, लेकिन ${shortTopic} की असली सच्चाई आज सामने आ गई!`
+            ],
+            thumbnails: [
+              { scene: `क्रिएटर का शॉक्ड रिएक्शन और सामने ${shortTopic} का हाई-कॉन्ट्रास्ट क्लोज़-अप लाल तीर के साथ`, overlayText: "असली सच देखो!" },
+              { scene: `स्क्रीन दो हिस्सों में बंटी हुई (एक तरफ हरा टिक, दूसरी तरफ लाल क्रॉस) ${shortTopic} के साथ`, overlayText: "लेना या छोड़ना?" },
+              { scene: `डार्क स्टूडियो बैकग्राउंड में चमकती रोशनी और बड़ा प्रश्नवाचक चिन्ह`, overlayText: "बड़ी गलती मत करो" }
+            ]
+          };
+        }
+
+        if (language === "Assamese") {
+          return {
+            titles: isShorts
+              ? [
+                  `${shortTopic} — আচল সত্য জানি লওক!`,
+                  `কিনাৰ আগতে এই ভিডিঅ' চাওক 🔥`,
+                  `${shortTopic} সঁচাকৈয়ে ভাল নে?`,
+                  `এই ভুলটো কেতিয়াও নকৰিব! 😱`,
+                  `৬০ চেকেণ্ডত সম্পূৰ্ণ তথ্য: ${shortTopic}`
+                ]
+              : [
+                  `${cleanTopic} — লোৱাৰ আগতে এই আচল কথাবোৰ জানি লওক!`,
+                  `${cleanTopic} সঁচাকৈয়ে শ্ৰেষ্ঠ নে? সম্পূৰ্ণ পৰ্যালোচনা`,
+                  `${cleanTopic} সম্পৰ্কে ৫টা গোপন টিপছ যি কোনেও নকয়`,
+                  `মোৰ নিজৰ অভিজ্ঞতা: ${cleanTopic} (ভাল নে বেয়া?)`,
+                  `${cleanTopic} সম্পূৰ্ণ গাইড অসমীয়াত ২০২৬`
+                ],
+            description: `নমস্কাৰ বন্ধু-বান্ধৱীসকল! আজিৰ এই ${niche} ভিডিঅ'টোত আমি ${cleanTopic} বিষয়ে সম্পূৰ্ণ আৰু সহজভাৱে আলোচনা কৰিছোঁ।\n\nভিডিঅ'টো ভাল লাগিলে Like কৰিব, চেনেলটো Subscribe কৰিব আৰু আপোনাৰ মতামত Comment-ত জনাব!\n\nKeywords: ${cleanTopic}, Assamese video, ${niche}, ${primaryKeyword} assam`,
+            hashtags: ["#Assam", "#AssameseYouTuber", "#Guwahati", "#CreatorAssam", isShorts ? "#AssameseShorts" : "#AssameseVlog", "#TrendingAssam"],
+            tags: `${cleanTopic}, assamese video, ${niche}, assam creator, ${primaryKeyword}, ${isShorts ? "assamese shorts, viral assam" : "full review assamese"}, guwahati, 2026`,
+            hooks: [
+              `ৰ'ব! ${shortTopic} বিষয়ে সিদ্ধান্ত লোৱাৰ আগতে এই ৫ চেকেণ্ড শুনি যাওক।`,
+              `প্ৰায় ৯০% মানুহে ${shortTopic} ক্ষেত্ৰত এইটো ডাঙৰ ভুল কৰে!`,
+              `সকলোৱে প্ৰশংসা কৰিছে, কিন্তু আচল সত্যটো আজি আপোনাক দেখুৱাম!`
+            ],
+            thumbnails: [
+              { scene: `আচৰিত হোৱা মুখৰ অভিব্যক্তিৰ সৈতে ${shortTopic} ৰ উজ্জ্বল ফটো আৰু ৰঙা এৰ'`, overlayText: "আচল সত্য জানি লওক" },
+              { scene: `দুটা ভাগত ভগোৱা থাম্বনেইল — এটা ফালে সেউজীয়া টিক আৰু আনফালে ৰঙা ক্ৰছ`, overlayText: "ভাল নে বেয়া?" },
+              { scene: `ডাৰ্ক বেকগ্ৰাউণ্ডত উজ্জ্বল লাইট আৰু চকুত পৰা হাইলাইট`, overlayText: "ভুল নকৰিব!" }
+            ]
+          };
+        }
+
+        if (language === "English") {
+          return {
+            titles: isShorts
+              ? [
+                  `The Truth About ${shortTopic} 👀`,
+                  `Watch Before Trying ${shortTopic}!`,
+                  `Don't Make This ${shortTopic} Mistake`,
+                  `${shortTopic} — Worth It or Hype?`,
+                  `3 Things Nobody Tells You (${shortTopic})`
+                ]
+              : [
+                  `${cleanTopic} — Watch This Before You Decide!`,
+                  `Is ${cleanTopic} Actually Worth It? Honest Breakdown`,
+                  `5 Things Nobody Tells You About ${cleanTopic}`,
+                  `I Tested ${cleanTopic} So You Don't Have To`,
+                  `The Ultimate ${cleanTopic} Guide (${niche})`
+                ],
+            description: `Looking for an honest, no-fluff breakdown of ${cleanTopic}? In this ${niche} video, we cover what actually matters, common mistakes to avoid, and key takeaways you can use right away.\n\nIf this helped, hit Like, Subscribe for more creator-tested insights, and drop your questions in the comments!\n\nKeywords: ${cleanTopic}, ${niche}, ${primaryKeyword}, honest review, tips 2026`,
+            hashtags: ["#YouTubeGrowth", "#CreatorTips", "#HonestReview", "#TrendingNow", isShorts ? "#Shorts" : "#DeepDive", "#2026Guide"],
+            tags: `${cleanTopic}, ${primaryKeyword}, ${niche}, youtube growth, ${isShorts ? "youtube shorts, viral hook" : "in depth guide, honest review"}, 2026 tips, creator`,
+            hooks: [
+              `Stop scrolling—if you care about ${shortTopic}, these next 5 seconds will save you big time.`,
+              `Almost everyone gets ${shortTopic} wrong on their first try—here is why.`,
+              `Everyone is hyping ${shortTopic}, but nobody is showing this one hidden catch.`
+            ],
+            thumbnails: [
+              { scene: `Creator holding/pointing at ${shortTopic} subject with shocked expression and bold red arrow`, overlayText: "WORTH THE HYPE?" },
+              { scene: `Split screen comparison: glowing green check vs warning red X over ${shortTopic}`, overlayText: "DON'T DO THIS" },
+              { scene: `Clean high-contrast dark studio shot with dramatic rim lighting`, overlayText: "THE REAL TRUTH" }
+            ]
+          };
+        }
+
+        return {
+          titles: isShorts
+            ? [
+                `${shortTopic} ka Asli Sach! 😱`,
+                `Lene se pehle ye dekho: ${shortTopic}`,
+                `${shortTopic} — Paisa Vasool ya Scam?`,
+                `90% log ye galti karte hain!`,
+                `60 Sec mein Poora Sach: ${shortTopic} 🔥`
+              ]
+            : [
+                `${cleanTopic} — Lene Se Pehle Ye Sach Jaan Lo!`,
+                `Kya ${cleanTopic} Sach Mein Best Hai? Honest Review`,
+                `${cleanTopic} ke 5 Secrets Jo Koi Nahi Batata!`,
+                `Maine Test Kiya ${cleanTopic} — Real Experience`,
+                `${cleanTopic} Complete Guide (${niche} Special)`
+              ],
+          description: `Kya aap ${cleanTopic} ke baare mein sahi aur honest info dhundh rahe ho? Aaj ki is ${niche} video mein humne ${cleanTopic} ke pros, cons aur real-world performance ko simple Hinglish mein cover kiya hai.\n\nVideo pasand aaye toh LIKE zaroor karna, Channel ko SUBSCRIBE karo aur comment mein apna sawal likho!\n\nKeywords: ${cleanTopic}, ${primaryKeyword} hinglish, ${niche}, honest review india, 2026`,
+          hashtags: ["#YouTubeIndia", "#Hinglish", "#TechIndia", "#CreatorBoost", isShorts ? "#ShortsIndia" : "#HonestReview", "#Trending2026"],
+          tags: `${cleanTopic}, ${primaryKeyword} hindi, ${niche}, hinglish review, youtube india, ${isShorts ? "youtube shorts india, viral shorts" : "honest review, full guide"}, 2026`,
+          hooks: [
+            `Ruko! Agar aap ${shortTopic} ke baare mein soch rahe ho, toh pehle ye 5 second dekh lo.`,
+            `90% log ${shortTopic} mein ye ek galti karke apna paisa aur time waste kar dete hain!`,
+            `Internet par sab tareef kar rahe hain, par ${shortTopic} ki asli sachai kuch aur hai!`
+          ],
+          thumbnails: [
+            { scene: `Creator ka shocked reaction aur side mein ${shortTopic} ka crisp close-up bright red arrow ke saath`, overlayText: "ASLI SACH DEKHO!" },
+            { scene: `Split screen: ek side green tick "BEST" aur dusri side red cross "AVOID"`, overlayText: "LENA YA NAHI?" },
+            { scene: `Dark studio background par glowing rim light aur bold yellow highlight`, overlayText: "YE GALTI MAT KARNA" }
+          ]
+        };
+      }
+
+      // ==================== RENDERING RESULTS ====================
+      function renderResults(pack, meta) {
+        els.resultsSection.classList.remove("hidden");
+
+        els.resultsMeta.innerHTML = `
+          <span class="meta-pill">${escapeHtml(meta.format)}</span>
+          <span class="meta-pill">${escapeHtml(meta.language)}</span>
+          <span class="meta-pill">${escapeHtml(meta.source || "Saved")}</span>
+        `;
+
+        els.titlesHint.textContent =
+          meta.format === "Shorts"
+            ? "5 punchy Shorts titles (kept short)"
+            : "5 curiosity-driven titles";
+
+        els.titlesList.innerHTML = pack.titles
+          .map(
+            (t) =>
+              `<li>${escapeHtml(t)} <span class="title-len">${t.length}c</span></li>`
+          )
+          .join("");
+
+        els.descriptionText.textContent = pack.description;
+
+        els.hashtagsList.innerHTML = pack.hashtags
+          .map((tag) => `<span class="hashtag-chip">${escapeHtml(tag)}</span>`)
+          .join("");
+
+        els.tagsText.textContent = pack.tags;
+        els.tagsCharCount.textContent = `${pack.tags.length} / 500 chars`;
+
+        els.hooksList.innerHTML = pack.hooks
+          .map((h) => `<li>${escapeHtml(h)}</li>`)
+          .join("");
+
+        els.thumbnailsList.innerHTML = pack.thumbnails
+          .map(
+            (thumb, idx) => `
+              <div class="thumb-item">
+                <div class="thumb-scene"><strong>Concept ${idx + 1}:</strong> ${escapeHtml(thumb.scene)}</div>
+                <div class="thumb-overlay">TEXT: ${escapeHtml(thumb.overlayText)}</div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      // ==================== COPY UTILITIES ====================
+      function getSectionCopyText(pack, section) {
+        switch (section) {
+          case "titles":
+            return pack.titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
+          case "description":
+            return pack.description;
+          case "hashtags":
+            return pack.hashtags.join(" ");
+          case "tags":
+            return pack.tags;
+          case "hooks":
+            return pack.hooks.map((h, i) => `${i + 1}. ${h}`).join("\n");
+          case "thumbnails":
+            return pack.thumbnails
+              .map((th, i) => `${i + 1}. Visual: ${th.scene} | Overlay: "${th.overlayText}"`)
+              .join("\n");
+          default:
+            return "";
+        }
+      }
+
+      function formatFullPackForCopy(pack, meta) {
+        const header = meta ? `TOPIC: ${meta.topic} (${meta.format} | ${meta.language})\n\n` : "";
+        return (
+          header +
+          `=== TITLES ===\n${getSectionCopyText(pack, "titles")}\n\n` +
+          `=== SEO DESCRIPTION ===\n${pack.description}\n\n` +
+          `=== HASHTAGS ===\n${pack.hashtags.join(" ")}\n\n` +
+          `=== TAGS (${pack.tags.length}/500) ===\n${pack.tags}\n\n` +
+          `=== OPENING HOOKS ===\n${getSectionCopyText(pack, "hooks")}\n\n` +
+          `=== THUMBNAIL IDEAS ===\n${getSectionCopyText(pack, "thumbnails")}`
+        );
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      async function copyWithFeedback(buttonEl, text, originalLabel) {
+        try {
+          await copyText(text);
+          const labelTarget = buttonEl.querySelector("span") || buttonEl;
+          labelTarget.textContent = "Copied!";
+          buttonEl.classList.add("copied");
+          showToast("Copied to clipboard!");
+          setTimeout(() => {
+            labelTarget.textContent = originalLabel;
+            buttonEl.classList.remove("copied");
+          }, 1500);
+        } catch {
+          showToast("Could not copy automatically");
+        }
+      }
+
+      // ==================== HISTORY ====================
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveHistory() {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyItems.slice(0, 40)));
+      }
+
+      function addToHistory(pack, meta) {
+        const entry = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          timestamp: Date.now(),
+          topic: meta.topic,
+          format: meta.format,
+          language: meta.language,
+          niche: meta.niche,
+          source: meta.source,
+          pack
+        };
+        historyItems.unshift(entry);
+        saveHistory();
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const count = historyItems.length;
+        els.historyCount.textContent = `${count} ${count === 1 ? "pack" : "packs"} saved locally`;
+        els.clearHistoryBtn.classList.toggle("hidden", count === 0);
+        els.historyEmpty.classList.toggle("hidden", count > 0);
+
+        if (!count) {
+          els.historyList.innerHTML = "";
+          return;
+        }
+
+        els.historyList.innerHTML = historyItems
+          .map((item) => {
+            const dateStr = new Date(item.timestamp).toLocaleString(undefined, {
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+            return `
+              <article class="card history-card" data-id="${escapeHtml(item.id)}">
+                <div class="history-top">
+                  <h3 class="history-topic">${escapeHtml(item.topic)}</h3>
+                  <span class="meta-pill">${escapeHtml(item.format)}</span>
+                </div>
+                <div class="history-meta">
+                  <span>${escapeHtml(item.language)}</span>
+                  <span>•</span>
+                  <span>${escapeHtml(item.niche || "General")}</span>
+                  <span>•</span>
+                  <span>${escapeHtml(dateStr)}</span>
+                </div>
+                <div class="history-actions">
+                  <button type="button" class="history-btn primary" data-action="view">View</button>
+                  <button type="button" class="history-btn" data-action="copy">Copy All</button>
+                  <button type="button" class="history-btn delete" data-action="delete" aria-label="Delete saved pack">Delete</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        els.historyList.querySelectorAll(".history-card").forEach((card) => {
+          const id = card.dataset.id;
+          card.querySelector('[data-action="view"]').addEventListener("click", () => viewHistoryItem(id));
+          card.querySelector('[data-action="copy"]').addEventListener("click", (e) => copyHistoryItem(id, e.currentTarget));
+          card.querySelector('[data-action="delete"]').addEventListener("click", () => deleteHistoryItem(id));
+        });
+      }
+
+      function viewHistoryItem(id) {
+        const item = historyItems.find((x) => x.id === id);
+        if (!item) return;
+
+        els.topicInput.value = item.topic;
+        els.clearTopicBtn.classList.remove("hidden");
+        selectedFormat = item.format;
+        els.formatBtns.forEach((b) => {
+          const active = b.dataset.format === selectedFormat;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        els.languageSelect.value = item.language;
+        if (item.niche) els.nicheSelect.value = item.niche;
+
+        currentPack = item.pack;
+        currentMeta = {
+          topic: item.topic,
+          format: item.format,
+          language: item.language,
+          niche: item.niche,
+          source: item.source || "Saved"
+        };
+
+        renderResults(currentPack, currentMeta);
+        switchTab("generate");
+        setTimeout(() => {
+          els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
+
+      function copyHistoryItem(id, btn) {
+        const item = historyItems.find((x) => x.id === id);
+        if (!item) return;
+        copyWithFeedback(btn, formatFullPackForCopy(item.pack, item), "Copy All");
+      }
+
+      function deleteHistoryItem(id) {
+        historyItems = historyItems.filter((x) => x.id !== id);
+        saveHistory();
+        renderHistory();
+        showToast("Saved pack deleted");
+      }
+
+      // ==================== SETTINGS ====================
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+          return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+        } catch {
+          return { ...DEFAULT_SETTINGS };
+        }
+      }
+
+      function saveSettings() {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      }
+
+      function syncSettingsUI() {
+        els.demoModeToggle.checked = Boolean(settings.demoMode);
+
+        els.aiModeRadios.forEach((r) => {
+          r.checked = r.value === settings.aiMode;
+        });
+
+        const isBackend = settings.aiMode === "backend";
+        els.geminiConfigBox.classList.toggle("hidden", isBackend);
+        els.backendConfigBox.classList.toggle("hidden", !isBackend);
+
+        const savedKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "";
+        els.geminiApiKeyInput.value = savedKey;
+        els.geminiModelSelect.value = settings.geminiModel || "gemini-3.8-flash";
+        els.backendUrlInput.value = settings.backendUrl || "";
+
+        if (settings.demoMode) {
+          els.headerModeBadge.textContent = "Demo Mode";
+          els.headerModeBadge.classList.remove("live");
+        } else if (settings.aiMode === "backend") {
+          els.headerModeBadge.textContent = settings.backendUrl ? "Backend Live" : "Setup Endpoint";
+          els.headerModeBadge.classList.toggle("live", Boolean(settings.backendUrl));
+        } else {
+          els.headerModeBadge.textContent = savedKey ? "Gemini Live" : "Add API Key";
+          els.headerModeBadge.classList.toggle("live", Boolean(savedKey));
+        }
+      }
+
+      // ==================== PWA INSTALL & SERVICE WORKER ====================
+      async function triggerInstallPrompt() {
+        if (!deferredInstallPrompt) {
+          showToast("Use your browser menu -> Add to Home Screen");
+          return;
+        }
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          deferredInstallPrompt = null;
+          els.installAppBtn.classList.add("hidden");
+        }
+      }
+
+      function checkStandaloneState() {
+        const isStandalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
+
+        if (isStandalone) {
+          els.installAppBtn.classList.add("hidden");
+          els.settingsInstallBtn.disabled = true;
+          els.settingsInstallBtn.textContent = "Running as Installed App";
+          els.installStatusText.textContent = "You are using the standalone installed PWA.";
+        }
+      }
+
+      function registerServiceWorker() {
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          });
+        }
+      }
+
+      // ==================== HELPERS ====================
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
